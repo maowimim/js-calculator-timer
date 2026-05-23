@@ -1,4 +1,4 @@
-// CALCULATOR
+// ================= CALCULATOR =================
 let display = document.getElementById("display");
 
 function press(val) {
@@ -17,24 +17,20 @@ function calculate() {
   }
 }
 
-
-// TIMER
-// TIMER (COUNTDOWN VERSION)
-
+// ================= TIMER =================
 let interval = null;
 let timeLeft = 0;
 
 function startTimer() {
-  // get value from input (minutes)
   let input = prompt("Enter minutes (example: 5)");
 
   if (!input || isNaN(input)) return;
 
-  timeLeft = input * 60; // convert minutes → seconds
+  timeLeft = parseInt(input) * 60;
 
   updateDisplay();
 
-  if (interval) clearInterval(interval);
+  clearInterval(interval);
 
   interval = setInterval(() => {
     timeLeft--;
@@ -44,6 +40,8 @@ function startTimer() {
     if (timeLeft <= 0) {
       clearInterval(interval);
       interval = null;
+      timeLeft = 0;
+      updateDisplay();
       alert("⏰ Time's up!");
     }
   }, 1000);
