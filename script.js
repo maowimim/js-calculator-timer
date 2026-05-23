@@ -19,20 +19,42 @@ function calculate() {
 
 
 // TIMER
-let time = 0;
-let interval = null;
+// TIMER (COUNTDOWN VERSION)
 
-function updateTime() {
-  document.getElementById("time").innerText = time;
-}
+let interval = null;
+let timeLeft = 0;
 
 function startTimer() {
-  if (!interval) {
-    interval = setInterval(() => {
-      time++;
-      updateTime();
-    }, 1000);
-  }
+  // get value from input (minutes)
+  let input = prompt("Enter minutes (example: 5)");
+
+  if (!input || isNaN(input)) return;
+
+  timeLeft = input * 60; // convert minutes → seconds
+
+  updateDisplay();
+
+  if (interval) clearInterval(interval);
+
+  interval = setInterval(() => {
+    timeLeft--;
+
+    updateDisplay();
+
+    if (timeLeft <= 0) {
+      clearInterval(interval);
+      interval = null;
+      alert("⏰ Time's up!");
+    }
+  }, 1000);
+}
+
+function updateDisplay() {
+  let min = Math.floor(timeLeft / 60);
+  let sec = timeLeft % 60;
+
+  document.getElementById("time").innerText =
+    `${min}:${sec < 10 ? "0" : ""}${sec}`;
 }
 
 function stopTimer() {
@@ -42,6 +64,6 @@ function stopTimer() {
 
 function resetTimer() {
   stopTimer();
-  time = 0;
-  updateTime();
+  timeLeft = 0;
+  updateDisplay();
 }
