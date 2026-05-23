@@ -1,3 +1,4 @@
+// CALCULATOR
 let display = document.getElementById("display");
 
 function press(val) {
@@ -10,16 +11,18 @@ function clearDisplay() {
 
 function calculate() {
   try {
-    display.value = eval(display.value);
+    display.value = Function("return " + display.value)();
   } catch {
     display.value = "Error";
   }
 }
 
+
+// TIMER
 let time = 0;
 let interval = null;
 
-function updateDisplay() {
+function updateTime() {
   document.getElementById("time").innerText = time;
 }
 
@@ -27,7 +30,7 @@ function startTimer() {
   if (!interval) {
     interval = setInterval(() => {
       time++;
-      updateDisplay();
+      updateTime();
     }, 1000);
   }
 }
@@ -40,5 +43,5 @@ function stopTimer() {
 function resetTimer() {
   stopTimer();
   time = 0;
-  updateDisplay();
+  updateTime();
 }
